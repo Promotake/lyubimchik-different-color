@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
-const repoName = "lyubimchik";
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "lyubimchik";
+const basePath = isGitHubPages ? `/${repoName}` : "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -10,10 +11,10 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true
   },
-  basePath: isGitHubPages ? `/${repoName}` : "",
-  assetPrefix: isGitHubPages ? `/${repoName}/` : "",
+  basePath,
+  assetPrefix: isGitHubPages ? `${basePath}/` : "",
   env: {
-    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? `/${repoName}` : ""
+    NEXT_PUBLIC_BASE_PATH: basePath
   }
 };
 

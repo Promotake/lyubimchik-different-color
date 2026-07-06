@@ -95,10 +95,14 @@ out/
 
 ## Публикация на GitHub Pages
 
-Проект подготовлен для репозитория с названием:
+Проект подготовлен для GitHub Pages и может работать в разных репозиториях.
+Название репозитория определяется автоматически во время сборки через GitHub Actions.
+
+Например:
 
 ```text
-lyubimchik
+https://promotake.github.io/lyubimchik/
+https://promotake.github.io/lyubimchik-different-color/
 ```
 
 После загрузки файлов на GitHub откройте настройки репозитория:
@@ -119,10 +123,16 @@ GitHub Actions
 .github/workflows/deploy.yml
 ```
 
-После успешной сборки сайт будет доступен по адресу:
+Если репозиторий называется `lyubimchik-different-color`, сайт будет доступен по адресу:
 
 ```text
-https://promotake.github.io/lyubimchik/
+https://promotake.github.io/lyubimchik-different-color/
+```
+
+Якорь на категории будет выглядеть так:
+
+```text
+https://promotake.github.io/lyubimchik-different-color/#categories
 ```
 
 ## Где менять контент
